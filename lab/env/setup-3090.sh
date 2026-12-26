@@ -7,7 +7,7 @@
 # lab/env/TOOL_VERSIONS.txt — commit that file, and cite it in ledger entries.
 #
 # Weights are NOT downloaded here. RFdiffusion and ProteinMPNN weights are
-# permissively licensed and fetched by their own scripts; AlphaFold weights are
+# permissively licensed and fetched by their own scripts; AlphaFold 3 weights are
 # non-commercial and are a deliberate human decision (see lab/AUTONOMY.md), so
 # this script will not pull them for you.
 
@@ -77,7 +77,7 @@ cat <<'EOF'
 2. ProteinMPNN ships its weights in the repository. Nothing to download.
 3. Folding for validation: `boltz` is installed in the environment and is
    permissively licensed. Use it for anything that will be published.
-   AlphaFold weights are non-commercial — ADDNS may use them, but output that
+   AlphaFold 3 weights are non-commercial — ADDNS may use them, but output that
    touched them cannot be passed on as freely reusable. That is a human
    decision, per lab/AUTONOMY.md, and this script will not make it for you.
 4. Commit lab/env/TOOL_VERSIONS.txt.

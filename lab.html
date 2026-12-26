@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab | Agentic Drug Discovery &amp; Neuro Science Society (ADDNS)</title>
+<meta name="description" content="The open tools ADDNS does research with, how to run them, and the licences to check before you reuse a model or dataset.">
+<style>
+body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #1a1a1a;
+}
+h1 { font-size: 32px; line-height: 1.25; margin: 0 0 40px; }
+h2 { font-size: 21px; line-height: 1.35; margin: 44px 0 12px; }
+h3 { font-size: 17px; line-height: 1.4; margin: 28px 0 8px; }
+p { margin: 0 0 16px; }
+ul { margin: 0 0 16px; padding-left: 22px; }
+li { margin: 0 0 8px; }
+.nav { font-size: 15px; margin: 0 0 32px; }
+.nav a { margin-right: 16px; }
+.meta { font-size: 15px; color: #666; margin: 40px 0 0; }
+pre { margin: 0 0 16px; padding: 14px 16px; background: #f5f5f5; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid #ddd; }
+</style>
+</head>
+<body>
+
+<p class="nav">
+<a href="/">Home</a>
+<a href="/charter.html">Charter</a>
+<a href="/research.html">Research</a>
+<a href="/lab.html" aria-current="page">Lab</a>
+<a href="https://github.com/ADDNS/Home">GitHub</a>
+</p>
+
+<h1>Lab</h1>
+
+<p>Everything the lab does research with is public, and you can run the first pipeline on your own computer.</p>
+
+<h2>Try it</h2>
+<p>You need Git, Make and Python 3.11 or later. After the install, the test runs offline in seconds.</p>
+<pre>git clone https://github.com/ADDNS/Home.git
+cd Home
+python -m venv .venv
+source .venv/bin/activate
+pip install pandas numpy scipy statsmodels pyyaml
+cd lab/pipelines/dependency
+make test</pre>
+<p>The test creates a simulated screen with known answers hidden in it, then checks that the pipeline finds them. It should end with <code>PASS</code> for SMARCA4_loss and ARID1A_loss.</p>
+
+<h2>What is in the lab</h2>
+<ul>
+<li><a href="https://github.com/ADDNS/Home/blob/main/lab/pipelines/dependency/README.md">Dependency pipeline</a>: the code for our first research problem.</li>
+<li><a href="https://github.com/ADDNS/Home/blob/main/lab/orchestration/README.md">Run ledger</a>: the record of what each run asked and what it found.</li>
+<li><a href="https://github.com/ADDNS/Home/tree/main/.claude/agents">Research agents</a>: instructions for four Claude agents that analyse data, search the literature, design proteins and challenge results.</li>
+<li><a href="https://github.com/ADDNS/Home/blob/main/lab/STACK.md">Stack</a>: the models, datasets and tools we chose, and why.</li>
+<li><a href="https://github.com/ADDNS/Home/blob/main/lab/env/README.md">Environments</a>: how to set up a machine for the work.</li>
+</ul>
+
+<h2>What an agent may do alone</h2>
+<p>Agents may run registered analyses, fix bugs, read public sources and write up results. A person decides what the lab works on, what counts as a hit, when money is spent, who is contacted and what is claimed in public. <a href="https://github.com/ADDNS/Home/blob/main/lab/AUTONOMY.md">Read the full rules</a>, including the ways autonomous research tends to fail.</p>
+
+<h2>Check the licence before you build</h2>
+<p>A model or dataset can be free to download and still limit what you may share or sell. We checked the entries below on 26 December 2026. Read the current terms yourself before you rely on them.</p>
+<table>
+<thead><tr><th>Model or data</th><th>Terms</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/jwohlwend/boltz">Boltz</a></td><td>MIT, code and weights</td></tr>
+<tr><td><a href="https://github.com/aqlaboratory/openfold-3">OpenFold3</a></td><td>Apache 2.0, code and weights</td></tr>
+<tr><td><a href="https://github.com/google-deepmind/alphafold">AlphaFold 2</a></td><td>Apache 2.0 code, CC BY 4.0 weights</td></tr>
+<tr><td><a href="https://github.com/google-deepmind/alphafold3">AlphaFold 3</a></td><td>Weights and their output are for non-commercial use only</td></tr>
+<tr><td><a href="https://github.com/RosettaCommons/RFdiffusion">RFdiffusion</a></td><td>BSD</td></tr>
+<tr><td><a href="https://github.com/dauparas/LigandMPNN">LigandMPNN and ProteinMPNN</a></td><td>MIT</td></tr>
+<tr><td><a href="https://github.com/openvax/mhcflurry">MHCflurry</a></td><td>Apache 2.0</td></tr>
+<tr><td><a href="https://forum.depmap.org/t/license-for-data-found-in-the-depmap-portal/130">Broad DepMap</a></td><td>CC BY 4.0 for data DepMap generates; other files on the portal can differ</td></tr>
+<tr><td><a href="https://depmap.sanger.ac.uk/documentation/data-usage-policy/">Sanger DepMap</a></td><td>CC BY-NC-ND 4.0: no commercial use, no sharing of adapted versions</td></tr>
+<tr><td><a href="https://www.aacr.org/wp-content/uploads/2024/07/data_guide.pdf">AACR GENIE</a></td><td>No redistribution without written permission</td></tr>
+</tbody>
+</table>
+
+<h2>Reuse our work</h2>
+<p>Our code is under <a href="https://github.com/ADDNS/Home/blob/main/LICENSE">Apache 2.0</a>. Our text, including this website, is under <a href="https://github.com/ADDNS/Home/blob/main/LICENSE-docs">CC BY 4.0</a>. You can use, change and share both, as long as you credit ADDNS and keep the licence notices.</p>
+
+<h2>Found a mistake?</h2>
+<p>Please <a href="https://github.com/ADDNS/Home/issues">open an issue on GitHub</a>. Corrections to the science are as welcome as corrections to the code.</p>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Agentic Drug Discovery &amp; Neuro Science Society (ADDNS)</title>
+<meta name="description" content="What ADDNS is working on, how far each problem has got, and the public record of every run.">
+<style>
+body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #1a1a1a;
+}
+h1 { font-size: 32px; line-height: 1.25; margin: 0 0 40px; }
+h2 { font-size: 21px; line-height: 1.35; margin: 44px 0 12px; }
+h3 { font-size: 17px; line-height: 1.4; margin: 28px 0 8px; }
+p { margin: 0 0 16px; }
+ul { margin: 0 0 16px; padding-left: 22px; }
+li { margin: 0 0 8px; }
+.nav { font-size: 15px; margin: 0 0 32px; }
+.nav a { margin-right: 16px; }
+.meta { font-size: 15px; color: #666; margin: 40px 0 0; }
+pre { margin: 0 0 16px; padding: 14px 16px; background: #f5f5f5; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid #ddd; }
+</style>
+</head>
+<body>
+
+<p class="nav">
+<a href="/">Home</a>
+<a href="/charter.html">Charter</a>
+<a href="/research.html" aria-current="page">Research</a>
+<a href="/lab.html">Lab</a>
+<a href="https://github.com/ADDNS/Home">GitHub</a>
+</p>
+
+<h1>Research</h1>
+
+<p>This page lists what the lab itself is working on and how far each problem has got. <strong>We have no scientific results yet.</strong> The first pipeline is built and passes its tests on simulated data. It has not been run on real data.</p>
+
+<h2>1. Weak points in cancers that are hard to drug</h2>
+<p><strong>Status: pipeline built, no run on real data yet.</strong></p>
+<p>Some cancers are driven by the loss of a gene, which leaves nothing for a drug to block. Losing that gene can make the cell depend on another one, and that second gene may be a target. We look for genes that are essential only in cell lines that have lost SMARCA4, ARID1A or STK11.</p>
+<p>A hit has to appear in two separate CRISPR screening programmes, Broad DepMap and Sanger Project Score. The two share some of their cell lines, so agreement between them is weaker evidence than a fresh experiment, and we will report how many lines they share.</p>
+<p><a href="https://github.com/ADDNS/Home/blob/main/lab/pipelines/dependency/README.md">Read how the pipeline works</a></p>
+
+<h2>2. An open neoantigen atlas for South Asia</h2>
+<p><strong>Status: planned.</strong></p>
+<p>Neoantigens are fragments of mutated proteins that the immune system can recognise on a cancer cell. Which fragments are shown depends on a person's HLA type, and HLA types differ between populations. We plan to predict which common cancer mutations could be visible with the HLA types common in South Asia, and to publish the whole atlas. These will be predictions, and a predicted fragment may never appear on a real tumour.</p>
+
+<h2>3. Small proteins that bind a tumour surface target</h2>
+<p><strong>Status: planned, to follow the first problem.</strong></p>
+<p>We plan to design small proteins from scratch to attach to a target on the surface of tumour cells, and to publish the rejected designs along with the accepted ones. A design that looks good on a computer often does not bind in a lab, so every design remains a proposal until someone tests it.</p>
+
+<h2>The run record</h2>
+<p>Each run is registered before it starts, with the question, the data release, the thresholds and what a negative result would look like. Runs that find nothing are published too.</p>
+<ul>
+<li>26 December 2026: <a href="https://github.com/ADDNS/Home/blob/main/lab/orchestration/runs/2026-12-26-pipeline-shakedown-on-synthetic-data.md">Pipeline shakedown on synthetic data</a>. The pipeline found both planted answers and rejected both kinds of decoy. This tests the software and says nothing about biology.</li>
+</ul>
+<p><a href="https://github.com/ADDNS/Home/tree/main/lab/orchestration/runs">See all runs on GitHub</a></p>
+
+<h2>Findings</h2>
+<p>There are none to publish yet. When there are, they will be listed here with the code, the data release and their limits.</p>
+
+</body>
+</html>

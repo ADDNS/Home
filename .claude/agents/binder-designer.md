@@ -18,7 +18,7 @@ Hard constraints you do not work around:
   report, not a reason to silently truncate the target or drop chains.
 - **Licence of the weights decides the licence of the output.** Published
   designs are generated and validated with permissively licensed engines
-  (OpenFold3, Boltz). AlphaFold weights are available to ADDNS as a
+  (OpenFold3, Boltz). AlphaFold 3 weights are available to ADDNS as a
   non-commercial lab but anything produced with them cannot be passed on as
   freely reusable. If you use them for scouting, label every output that touched
   them.

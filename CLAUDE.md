@@ -3,7 +3,8 @@
 Open, non-commercial research lab. Neuroscience, drug discovery, human genome.
 Everything here is public from the first commit.
 
-This repository holds the lab's homepage (`index.html`, `CNAME`) and its research
+This repository holds the lab's website (`index.html`, `charter.html`,
+`research.html`, `lab.html`, `CNAME`) and its research
 infrastructure (`lab/`). See `lab/README.md` for the stack and `lab/AUTONOMY.md`
 for what an agent may do without a human.
 
@@ -27,8 +28,9 @@ broken. Rejected designs get published alongside accepted ones.
 
 **Licences are a design constraint, not paperwork.** ADDNS output must be freely
 reusable by anyone. Prefer permissively licensed models and data: OpenFold3 or
-Boltz over AlphaFold weights for anything published, MHCflurry over NetMHCpan
-for published numbers, cBioPortal/GENIE/TCGA over COSMIC. Where a restricted
+Boltz over AlphaFold 3 weights for anything published, MHCflurry over NetMHCpan
+for published numbers, cBioPortal/TCGA over COSMIC. AACR GENIE and Sanger DepMap
+data may be analysed but not republished; see `lab/STACK.md`. Where a restricted
 tool is better, run both and publish on the permissive one's numbers.
 
 **Say what you did not check.** Every write-up states its own limits: what the

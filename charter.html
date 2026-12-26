@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Charter — Agentic Drug Discovery &amp; Neuro Science Society (ADDNS)</title>
+<meta name="description" content="What ADDNS is building, what it aims to achieve, how it works, and what it cannot do yet.">
+<style>
+body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #1a1a1a;
+}
+h1 { font-size: 32px; line-height: 1.25; margin: 0 0 40px; }
+h2 { font-size: 21px; line-height: 1.35; margin: 44px 0 12px; }
+h3 { font-size: 17px; line-height: 1.4; margin: 28px 0 8px; }
+p { margin: 0 0 16px; }
+ul { margin: 0 0 16px; padding-left: 22px; }
+li { margin: 0 0 8px; }
+.nav { font-size: 15px; margin: 0 0 32px; }
+.nav a { margin-right: 16px; }
+.meta { font-size: 15px; color: #666; margin: 40px 0 0; }
+</style>
+</head>
+<body>
+
+<p class="nav">
+<a href="/">Home</a>
+<a href="/charter.html" aria-current="page">Charter</a>
+<a href="/research.html">Research</a>
+<a href="/lab.html">Lab</a>
+<a href="https://github.com/ADDNS/Home">GitHub</a>
+</p>
+
+<h1>Lab Charter</h1>
+
+<h2>Vision</h2>
+<p>A world where a technically capable person, anywhere, can do real biology research without a wet lab, an institution or permission — and where the knowledge needed to start is open rather than locked in decades of literature and tacit lab practice.</p>
+
+<h2>Mission</h2>
+<p>ADDNS does two things, and only two.</p>
+<p>First, we run our own research, openly, on dry-lab problems in cancer biology, neuroscience and human genome study — problems that can be finished by a small group with public data and modest compute, and that end in a hypothesis a wet lab can cheaply test.</p>
+<p>Second, we compress what it takes to start into the shortest usable artefacts, and accelerate fellows doing parallel research of their own.</p>
+<p>The direction is the eradication of cancer. The deliverable is never that. Cancer is hundreds of diseases that share a name, with roughly 20 million new cases and 9.7 million deaths a year. A lab that states eradication as its output loses the researchers worth having. A lab that states it as its bearing, and then publishes one replicated, reproducible result, gains them.</p>
+
+<h2>The bet</h2>
+<p>The threshold to enter biology has collapsed. Frontier models now carry enough of the field's working knowledge that the binding constraint on a dry-lab researcher is judgement and taste, not training. If that is true, the people who will produce the next wave of computational biology results are not all biologists, and most of them have no lab. ADDNS exists to find out whether that is right, by being an instance of it.</p>
+
+<h2>What we are building</h2>
+<h3>1. Finished research</h3>
+<p>Our own results, on problems chosen because they can actually be completed: public data, modest compute, and an ending that a collaborator can test cheaply. The first programme is in cancer dependency genomics. Everything ADDNS claims about the agentic approach has to be earned here first.</p>
+<h3>2. The open knowledge repository</h3>
+<p>The first open source repository of fundamental knowledge in neuroscience, drug discovery and genome study — decades of field knowledge compressed into the shortest artefacts that let a technical person start. What distinguishes it from a reading list is that every artefact is runnable: a dataset with its identifier-alignment problems already solved, a pipeline that reproduces a known result before it searches for a new one, a short note on what each public database actually contains and where it misleads. The parts of lab apprenticeship that never reach papers are the parts worth writing down.</p>
+<h3>3. The fellowship</h3>
+<p>Rolling intake, zero equity, fellows own 100% of their research. ADDNS removes blockers: community, access to frontier research labs at institutions such as the IITs, and credits for Claude, accelerated GPUs, servers and other tools. The fellowship is a separate track from the lab's own work — a way to accelerate parallel research, not a way to staff ours.</p>
+<p>What we are explicitly not building: a service lab, a CRO, a company, a course, or a general agentic drug-discovery platform. The last is worth naming because it is the obvious temptation. The bottleneck in drug discovery is experimental throughput and the cost of being wrong, not reasoning, so a platform built before we have shipped any result would be infrastructure for work nobody has done.</p>
+
+<h2>How we work</h2>
+<p>The agentic part of ADDNS is not that models write the code. It is that the reasoning, the literature, the data wrangling and the analysis run as one continuous loop, so a single researcher can hold a whole problem instead of a slice of one. What stops that loop from producing confident nonsense is a small number of rules we hold ourselves to.</p>
+<ul>
+<li><strong>Reproduce a known answer before searching for a new one.</strong> Every pipeline must first recover something the field already agrees on. This single step is what separates a credible first paper from a wrong one.</li>
+<li><strong>Require independent replication before believing a hit.</strong> Most published synthetic-lethal results do not replicate. Where two independent datasets exist, a hit must appear in both. Designing that in at the start costs nothing; discovering it at the end costs the paper.</li>
+<li><strong>Name the experiment that would refute it.</strong> Every output ends with the specific wet-lab experiment that would test it, by cell line and reagent. If we cannot name one, the work is not finished.</li>
+<li><strong>State the attrition honestly.</strong> Predicted binding is not presentation; presentation is not immunogenicity; a dependency in a dish is not a dependency in a patient. Where the gap between our output and a clinical claim is large, we say so in the paper, not in a footnote.</li>
+<li><strong>Publish the failures.</strong> Rejected designs, negative results and the filters that discarded them are part of the deliverable. The field needs them and almost nobody provides them.</li>
+<li><strong>Everything open from day one.</strong> Code, data, intermediate artefacts and methods, licensed for reuse.</li>
+</ul>
+
+<h2>What we ship</h2>
+<p>ADDNS ships four kinds of thing, and each has a definition of done, because a lab without one accumulates open work instead of results.</p>
+<ul>
+<li><strong>A research repository</strong> — code, pinned data version, one command end to end. Done when a stranger clones it and reproduces every number in the paper without writing to us.</li>
+<li><strong>A paper or preprint.</strong> Done when it is posted openly, with the ranked result, the statistics, the named validation experiment and the honest risk section.</li>
+<li><strong>An open resource</strong> — an atlas, catalogue or dataset. Done when it is versioned, queryable, documented, and rerunnable when the upstream data release changes.</li>
+<li><strong>A knowledge artefact</strong> — a short guide into a sub-field. Done when a technical person with no biology training can run the pipeline it describes the same day.</li>
+</ul>
+<p>The repository, not the paper, is the primary artefact. A result nobody can rerun is a claim.</p>
+
+<h2>Two tracks</h2>
+<p>The lab's own work is non-commercial and open source, permanently. Everything ADDNS itself produces is openly licensed from day one. That is a condition on what ADDNS publishes, not a claim on anyone else.</p>
+<p>The fellowship is a parallel track, and fellows own 100% of their research. ADDNS acts as a zero-equity accelerator and takes no stake, no rights and no claim on what a fellow does afterwards, including commercialising it.</p>
+<p>One practical consequence worth knowing before you start, because it cannot be undone later: if you might ever want to commercialise your work, avoid non-commercially-licensed model weights from the beginning. AlphaFold 3's weights and everything they produce are limited to non-commercial use, so discovering that after a year means redoing the work; use OpenFold3 or Boltz instead. The same care applies to data and prediction tools: AACR GENIE cannot be redistributed without written permission, the Sanger dependency map is licensed for non-commercial use without adaptations, and COSMIC and NetMHCpan carry conditions of their own. The <a href="/lab.html">Lab page</a> lists the terms we have checked.</p>
+
+<h2>What ADDNS cannot do yet</h2>
+<p>Stating this is not modesty. A lab that is clear about its boundary is one that serious collaborators can place.</p>
+<ul>
+<li>We cannot establish that anything works. Causality in biology is established by perturbation, and perturbation needs cells. Every ADDNS output is a hypothesis until someone else tests it.</li>
+<li>No wet lab, and no access to patients. We can use the public consortia; we cannot obtain patient genomes without ethics approval, a clinical partner and consent infrastructure.</li>
+<li>No measurement of what a molecule does to a living system — toxicity, pharmacokinetics, off-target effects. Prediction here is far weaker than its marketing.</li>
+</ul>
+<p>What would change that boundary, in rough order of value: a wet-lab collaborator who will test our hypotheses, an immunology partner for the neoantigen work, and a grant that covers immunopeptidomics. Each is won by having finished something first, which is why this charter puts finished research above everything else.</p>
+
+<p class="meta">If you want to work on this, <a href="/#how-to-join">join as a fellow</a>.</p>
+
+</body>
+</html>
