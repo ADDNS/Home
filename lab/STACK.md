@@ -10,7 +10,7 @@ scarce, and the compute is a MacBook, a Mac mini and one RTX 3090.
 |---|---|---|
 | Reasoning, code, analysis, writing | Claude Opus (via Claude Code) | the agents in `.claude/agents/` are Claude Code subagents; no separate serving infrastructure to run |
 | Protein structure / complex prediction, published | **Boltz**, OpenFold3 | permissively licensed, so output stays freely reusable |
-| Structure prediction, scouting only | AlphaFold Server, ColabFold | free, zero setup, fine for checking a target or a handful of designs; 30 jobs a day does not reach campaign throughput, and output that touched AlphaFold weights cannot be passed on freely |
+| Structure prediction, scouting only | AlphaFold Server, ColabFold | free, zero setup, fine for checking a target or a handful of designs, not for campaign throughput. AlphaFold Server runs AlphaFold 3, whose output is for non-commercial use only and cannot be passed on freely. AlphaFold 2 weights are CC BY 4.0 and do not carry that limit |
 | Backbone generation | RFdiffusion | permissive, the standard, runs in 24 GB for small binders |
 | Sequence design | ProteinMPNN / LigandMPNN / SolubleMPNN | permissive; SolubleMPNN when E. coli expression comes next |
 | Peptide-MHC presentation, published | **MHCflurry 2.0** | Apache-2.0 |
@@ -26,9 +26,10 @@ All public, all free, no institutional access needed.
 | Data | Source | Licence note |
 |---|---|---|
 | CRISPR gene effect, ~1,100 lines | DepMap portal (quarterly) | CC BY 4.0, redistributable |
-| Independent replication screens | Sanger Project Score / Cell Model Passports | check terms per file |
+| Independent replication screens | Sanger Project Score / Cell Model Passports | **CC BY-NC-ND 4.0** per the Sanger DepMap data usage policy: non-commercial, no sharing of adapted versions. Analyse it, link to it, do not republish it; ask Sanger before releasing a derived dataset |
 | Cell line omics | DepMap / CCLE | CC BY 4.0 |
-| Patient mutation frequencies | cBioPortal, AACR GENIE, TCGA | no redistribution conditions — prefer these |
+| Patient mutation frequencies | cBioPortal, TCGA | prefer these; cBioPortal asks for attribution to the original study, and some studies restrict commercial use, so check each one |
+| Patient mutation frequencies, comparison only | AACR GENIE | **no redistribution without written permission** from the GENIE Coordinating Center; report aggregate numbers, never the data |
 | Recurrent hotspots | COSMIC | **carries redistribution conditions**; avoid as the basis of an open resource |
 | Target tractability, chemistry | Open Targets, ChEMBL | open |
 | HLA allele frequencies | Allele Frequency Net Database | per-site terms |

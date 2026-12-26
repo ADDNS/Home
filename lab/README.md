@@ -6,10 +6,11 @@ a stranger.
 ## Start here
 
 ```bash
+pip install pandas numpy scipy statsmodels pyyaml   # once
 cd lab/pipelines/dependency && make test
 ```
 
-Thirty seconds, offline, no accounts. It generates a synthetic CRISPR screen
+After the install, it takes seconds, offline, with no accounts. It generates a synthetic CRISPR screen
 with a known answer planted in it and runs the full dependency pipeline over it.
 If that passes, the stack works on your machine.
 

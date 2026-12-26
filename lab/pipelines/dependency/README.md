@@ -9,6 +9,7 @@ budget, and the cheapest validation handoff of the three.
 ## Run it in thirty seconds, offline
 
 ```bash
+pip install pandas numpy scipy statsmodels pyyaml   # once
 cd lab/pipelines/dependency
 make test
 ```

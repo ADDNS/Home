@@ -45,6 +45,8 @@ SOURCES = {
             "  of the identifier mapping. Check the overlap before you trust a",
             "  'replication' — two datasets sharing 90% of their cell lines are not",
             "  independent, and the honest claim is reproducibility, not replication.",
+            "License: CC BY-NC-ND 4.0 (Sanger DepMap data usage policy). Non-commercial;",
+            "  do not republish the data or an adapted version of it.",
         ],
     },
 }
