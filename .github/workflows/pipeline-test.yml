@@ -1,0 +1,28 @@
+name: pipeline tests
+
+# Runs the offline synthetic test for every pipeline. No data downloads, no
+# accounts, no secrets. If the statistics break — a dependency update changes a
+# default, a refactor drops the lineage covariate — this goes red the same day
+# rather than quietly producing wrong hits for a month.
+
+on:
+  push:
+    paths: ['lab/**', '.github/workflows/pipeline-test.yml']
+  pull_request:
+    paths: ['lab/**', '.github/workflows/pipeline-test.yml']
+  workflow_dispatch:
+
+jobs:
+  dependency-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy scipy statsmodels pyyaml
+      - name: positive controls on synthetic data
+        working-directory: lab/pipelines/dependency
+        run: make test
+      - name: ledger tool
+        run: python lab/orchestration/ledger.py list

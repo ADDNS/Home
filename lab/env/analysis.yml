@@ -1,0 +1,37 @@
+# Analysis environment. Runs on Apple Silicon, Intel Mac and Linux, CPU only.
+# This covers Problem 1 (dependency sweep) and Problem 2 (neoantigen atlas)
+# in full — neither needs a GPU.
+#
+#   conda env create -f lab/env/analysis.yml
+#   conda activate addns-analysis
+#
+# Versions are floored, not pinned, because this environment is for exploration.
+# A published result pins its environment: export the solved environment into the
+# run's ledger entry with `conda env export --no-builds`.
+name: addns-analysis
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - pandas>=2.0
+  - numpy>=1.26
+  - scipy>=1.11
+  - statsmodels>=0.14
+  - pyyaml
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - pyarrow          # DepMap matrices are large; parquet beats CSV for re-reads
+  - requests
+  - tqdm
+  - pytest
+  - pip
+  - pip:
+      # Peptide-MHC presentation prediction. MHCflurry is Apache-2.0, so it is
+      # what published ADDNS numbers are based on. NetMHCpan is academic-use
+      # only, is not installable from a package index, and is downloaded
+      # separately from DTU under its own licence — run it for comparison,
+      # never as the basis of an open atlas.
+      - mhcflurry>=2.1
+      # Cancer genomics APIs.
+      - bravado          # cBioPortal's generated client
+      - chembl_webresource_client

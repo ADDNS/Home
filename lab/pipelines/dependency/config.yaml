@@ -1,0 +1,52 @@
+# Configuration for the selective-dependency sweep.
+# Every threshold here is a scientific decision. Change it in this file, in a
+# commit, with a reason in the commit message — never inline in a notebook.
+
+data_dir: data
+
+# Lesion definitions. A lesion is how we split cell lines into carriers and
+# non-carriers. Keep the definition crude and explicit: a clever definition
+# that only you understand is a result nobody can check.
+lesions:
+  SMARCA4_loss:
+    gene: SMARCA4
+    # damaging = truncating / frameshift / splice, or deep deletion
+    criteria: [damaging_mutation, deep_deletion]
+    min_carriers: 15
+
+  ARID1A_loss:
+    gene: ARID1A
+    criteria: [damaging_mutation, deep_deletion]
+    min_carriers: 15
+
+  STK11_loss:
+    gene: STK11
+    criteria: [damaging_mutation, deep_deletion]
+    min_carriers: 15
+
+# Statistical thresholds, applied independently within each screen dataset.
+thresholds:
+  # Benjamini-Hochberg FDR on the lesion coefficient, per dataset.
+  fdr: 0.10
+  # Minimum difference in mean gene effect (carriers - non-carriers).
+  # Gene-effect units: -1.0 is the median of common-essential genes.
+  min_effect_delta: 0.20
+  # The gene must actually be essential in carriers, not merely different.
+  max_mean_effect_in_carriers: -0.40
+  # ...and must NOT be essential in non-carriers. This drops pan-essential
+  # genes, which are the single largest source of false selective hits.
+  min_mean_effect_in_noncarriers: -0.30
+  # Lineages with fewer than this many lines are pooled into "other" so the
+  # lineage covariate does not eat the lesion signal through sparse dummies.
+  min_lines_per_lineage: 5
+
+# A hit must replicate. These are the two independent screening programmes.
+datasets: [broad, sanger]
+
+# Positive controls. If a run does not recover these, the run is void —
+# not "interesting". Checked by sanity_check.py before any sweep is believed.
+positive_controls:
+  SMARCA4_loss: SMARCA2
+  ARID1A_loss: ARID1B
+# Rank the control must reach in the unfiltered per-dataset ranking.
+positive_control_max_rank: 25
