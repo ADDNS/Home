@@ -56,6 +56,10 @@ Fellows own 100% of their research.
 
 ## Licence
 
-This repository has no licence file yet. Until one is added, the default
-copyright rules apply to the code and text here. Third-party models and data
-keep their own terms, listed in [`lab/STACK.md`](lab/STACK.md).
+- Code, configuration and agent instructions: [Apache 2.0](LICENSE).
+- Website text, documentation and research write-ups:
+  [CC BY 4.0](LICENSE-docs). Credit ADDNS and link to this repository.
+
+Fellows' research belongs to them and is not covered by these licences unless
+they choose to publish it here. Third-party models and data keep their own
+terms, listed in [`lab/STACK.md`](lab/STACK.md).
