@@ -1,0 +1,34 @@
+# Protein design environment. CUDA only — Linux or WSL2 on the RTX box.
+# This will NOT work on Apple Silicon and there is no CPU fallback worth having.
+#
+#   conda env create -f lab/env/design-cuda.yml
+#   conda activate addns-design
+#   bash lab/env/setup-3090.sh
+#
+# The CUDA runtime version below must match what the installed NVIDIA driver
+# supports. Check with `nvidia-smi` before creating the environment; a mismatch
+# produces an import that succeeds and a GPU that is never used.
+name: addns-design
+channels: [conda-forge, bioconda, pytorch, nvidia]
+dependencies:
+  - python=3.10        # several design tools still assume 3.10
+  - pytorch>=2.1
+  - pytorch-cuda=12.1
+  - numpy
+  - scipy
+  - pandas
+  - pyyaml
+  - biopython
+  - hydra-core         # RFdiffusion's config system
+  - e3nn
+  - dgl                # SE(3)-transformer dependency
+  - openmm             # relaxation of designed structures
+  - pdbfixer
+  - jupyterlab
+  - pip
+  - pip:
+      - ml-collections
+      - icecream
+      # Permissively licensed folding engines. These are what published ADDNS
+      # designs are generated and validated with; see CLAUDE.md on licences.
+      - boltz

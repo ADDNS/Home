@@ -1,0 +1,20 @@
+# Screen data is large and licensed by its source: download it, never commit it.
+# What makes a run reproducible is data/MANIFEST.json, which IS committed.
+lab/pipelines/*/data/
+!lab/pipelines/*/data/MANIFEST.json
+
+# Run outputs. The ledger entry is the record, not the CSV.
+lab/pipelines/*/results/
+results/
+
+# Design campaign outputs: PDBs, trajectories, weights.
+lab/**/designs/
+*.pdb.gz
+*.npz
+*.pt
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
