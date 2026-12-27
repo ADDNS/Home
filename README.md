@@ -42,6 +42,12 @@ that the pipeline finds them. To run it on real data, follow the
 | [`.claude/`](.claude) | the research agents and the procedure they follow |
 | [`CLAUDE.md`](CLAUDE.md) | the rules for any agent working here |
 
+## Start your own research
+
+The [ADDNS harness](https://github.com/ADDNS/harness) is a separate repository with the tools to build your
+own pipeline: a run ledger, data manifests and a gate that refuses a real run
+until the positive controls pass.
+
 ## Contributing
 
 Corrections, bug fixes and new tests are welcome as issues or pull requests.
