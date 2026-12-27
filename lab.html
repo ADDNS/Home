@@ -36,6 +36,7 @@ th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-
 <a href="/charter.html">Charter</a>
 <a href="/research.html">Research</a>
 <a href="/lab.html" aria-current="page">Lab</a>
+<a href="https://github.com/ADDNS/harness">Harness</a>
 <a href="https://github.com/ADDNS/Home">GitHub</a>
 </p>
 
@@ -53,6 +54,18 @@ pip install pandas numpy scipy statsmodels pyyaml
 cd lab/pipelines/dependency
 make test</pre>
 <p>The test creates a simulated screen with known answers hidden in it, then checks that the pipeline finds them. It should end with <code>PASS</code> for SMARCA4_loss and ARID1A_loss.</p>
+
+<h2>Start your own research</h2>
+<p>The <a href="https://github.com/ADDNS/harness">ADDNS harness</a> is a separate repository for building your own pipeline. It registers each run before it starts, records exactly which data went in, and refuses a real run until the pipeline has recovered a known answer.</p>
+<pre>git clone https://github.com/ADDNS/harness.git
+cd harness
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+addns new my-question
+cd pipelines/my-question
+make test</pre>
+<p>This gives you a working example on simulated data. Replace the example data and the question with your own.</p>
 
 <h2>What is in the lab</h2>
 <ul>
